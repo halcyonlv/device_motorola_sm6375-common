@@ -134,6 +134,7 @@ PRODUCT_PACKAGES += \
     fastbootd
 
 # Kernel prebuilt Image
+KERNEL_PREBUILT_PATH ?= device/motorola/fogos-kernel/6.1
 PRODUCT_COPY_FILES += \
     $(KERNEL_PREBUILT_PATH)/Image:kernel
 
