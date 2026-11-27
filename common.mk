@@ -22,12 +22,10 @@ $(call inherit-product, hardware/qcom-caf/common/common.mk)
 PRODUCT_ENFORCE_RRO_TARGETS := *
 
 PRODUCT_PACKAGES += \
+    ApertureResCommon \
     FrameworksResCommon \
     FrameworksResProduct \
     FrameworksResTarget \
-    LineageApertureAppCommon \
-    LineageSdkOverlayCommon \
-    LineageSettingsProviderOverlayCommon \
     NcmTetheringOverlay \
     SettingsProviderResCommon \
     SettingsResCommon \
@@ -69,7 +67,7 @@ $(call soong_config_set,android_hardware_audio,run_64bit,true)
 PRODUCT_PACKAGES += \
     audio.primary.sm6375
 PRODUCT_VENDOR_PROPERTIES += ro.hardware.audio.primary=sm6375
-PRODUCT_SOONG_NAMESPACES += hardware/qcom-caf/fogos-legacy-audio
+PRODUCT_SOONG_NAMESPACES += hardware/qcom-caf/sm6375-6.1/audio/primary-hal
 
 PRODUCT_PACKAGES += \
     android.hardware.audio@7.1-impl \
@@ -131,9 +129,13 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     android.hardware.drm-service.clearkey
 
-# Fastbootd (vendor/lineage adds this; vendor/halcyon does not)
+# Fastbootd
 PRODUCT_PACKAGES += \
     fastbootd
+
+# Kernel prebuilt Image
+PRODUCT_COPY_FILES += \
+    $(KERNEL_PREBUILT_PATH)/Image:kernel
 
 # GPS
 PRODUCT_COPY_FILES += \
@@ -306,7 +308,10 @@ PRODUCT_SOONG_NAMESPACES += \
     hardware/qcom-caf/sm6375-6.1 \
     hardware/qcom-caf/sm6375-6.1/data-ipa-cfg-mgr \
     hardware/qcom-caf/wlan/qcwcn \
-    hardware/motorola
+    hardware/motorola \
+    vendor/qcom/opensource/commonsys/display \
+    vendor/qcom/opensource/commonsys-intf/display \
+    vendor/qcom/opensource/interfaces/qacs/ambientdatacapture
 
 # Telephony
 PRODUCT_PACKAGES += \
