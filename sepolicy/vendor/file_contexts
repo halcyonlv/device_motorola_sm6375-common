@@ -34,3 +34,8 @@
 /vendor/bin/init\.mmi\.hw\.sh    u:object_r:vendor_init_hw_exec:s0
 /vendor/bin/init\.mmi\.block_perm\.sh    u:object_r:vendor_init_block_perm_exec:s0
 /dev/block/platform/soc/4804000\.ufshc/by-name/(hob|dhob|clogo|cid|logs)    u:object_r:vendor_mmi_config_block_device:s0
+
+# Dolby
+/vendor/bin/hw/vendor\.dolby\.dms\.service           u:object_r:hal_dolby_dms_default_exec:s0
+/vendor/bin/hw/vendor\.dolby\.media\.c2@1\.0-service u:object_r:mediacodec_exec:s0
+/data/vendor/dolby(/.*)?                             u:object_r:dolby_data_file:s0

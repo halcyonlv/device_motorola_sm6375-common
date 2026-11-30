@@ -1,2 +1,6 @@
 # Power
 vendor.powerhal.    u:object_r:vendor_powerhal_prop:s0
+
+# Dolby
+ro.vendor.dolby.dap_bypassed_on_tiny_volume u:object_r:vendor_dolby_prop:s0 exact bool
+persist.vendor.audio.dolby.tws_tuning       u:object_r:vendor_dolby_prop:s0 exact bool
